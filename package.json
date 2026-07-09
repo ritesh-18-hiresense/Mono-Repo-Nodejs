@@ -1,0 +1,18 @@
+{
+  "name": "monorepo-root",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "install:common": "npm install --prefix api/common",
+    "install:fastify": "npm install --prefix api/webapp-fastify",
+    "install:express": "npm install --prefix api/webapp-express",
+    "install:all": "npm run install:common && npm run install:fastify && npm run install:express",
+    "dev:fastify": "npm run dev --prefix api/webapp-fastify",
+    "dev:express": "npm run dev --prefix api/webapp-express",
+    "dev": "concurrently -n fastify,express -c blue,green \"npm run dev:fastify\" \"npm run dev:express\"",
+    "build": "npm run build --prefix api/common && npm run build --prefix api/webapp-fastify && npm run build --prefix api/webapp-express"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
